@@ -84,64 +84,64 @@ namespace WinFormsApp1.DinamicStructure
 
             return current;
         }
-        public List<T> PreOrder()
-        {
-            List<T> elements = new List<T>();
-            PreOrderRecursive(Root, elements);
-            return elements;
-        }
-        private void PreOrderRecursive(NodeArbol<T>? current, List<T> elements)
-        {
-            if (current == null) return;
+        //public List<T> PreOrder()
+        //{
+        //    List<T> elements = new List<T>();
+        //    PreOrderRecursive(Root, elements);
+        //    return elements;
+        //}
+        //private void PreOrderRecursive(NodeArbol<T>? current, List<T> elements)
+        //{
+        //    if (current == null) return;
 
-            //Console.Write(current.Data); // Raiz
-            elements.Add(current.Data);
-            PreOrderRecursive(current.Left, elements);
-            PreOrderRecursive(current.Rigth, elements);
-        }
+        //    //Console.Write(current.Data); // Raiz
+        //    elements.Add(current.Data);
+        //    PreOrderRecursive(current.Left, elements);
+        //    PreOrderRecursive(current.Rigth, elements);
+        //}
 
 
 
-        public void PostOrder()
-        {
-            PostOrderRecursive(Root);
-        }
-        private void PostOrderRecursive(NodeArbol<T>? current)
-        {
-            if (current == null) return;
+        //public void PostOrder()
+        //{
+        //    PostOrderRecursive(Root);
+        //}
+        //private void PostOrderRecursive(NodeArbol<T>? current)
+        //{
+        //    if (current == null) return;
 
-            PostOrderRecursive(current.Left);
-            PostOrderRecursive(current.Rigth);
-            Console.Write(current.Data); // Raiz
-        }
+        //    PostOrderRecursive(current.Left);
+        //    PostOrderRecursive(current.Rigth);
+        //    Console.Write(current.Data); // Raiz
+        //}
 
-        public Lista<T> PorNivel()
-        {
-            Lista<T> elements = new Lista<T>();
-            if (!IsEmpty)
-            {
-                Queue<NodeArbol<T>> queue = new Queue<NodeArbol<T>>();
-                queue.Enqueue(Root!);
+        //public Lista<T> PorNivel()
+        //{
+        //    Lista<T> elements = new Lista<T>();
+        //    if (!IsEmpty)
+        //    {
+        //        Queue<NodeArbol<T>> queue = new Queue<NodeArbol<T>>();
+        //        queue.Enqueue(Root!);
 
-                while (queue.Count > 0)
-                {
-                    NodeArbol<T> temp = queue.Dequeue();
+        //        while (queue.Count > 0)
+        //        {
+        //            NodeArbol<T> temp = queue.Dequeue();
 
-                    if (temp.Left != null)
-                    {
-                        queue.Enqueue(temp.Left);
-                    }
+        //            if (temp.Left != null)
+        //            {
+        //                queue.Enqueue(temp.Left);
+        //            }
 
-                    if (temp.Rigth != null)
-                    {
-                        queue.Enqueue(temp.Rigth);
-                    }
+        //            if (temp.Rigth != null)
+        //            {
+        //                queue.Enqueue(temp.Rigth);
+        //            }
 
-                    elements.Add(temp.Data);
-                }
-            }
-            return elements;
-        }
+        //            elements.Add(temp.Data);
+        //        }
+        //    }
+        //    return elements;
+        //}
 
         public string InOrder()
         {

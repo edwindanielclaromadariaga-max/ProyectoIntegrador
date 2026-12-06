@@ -18,7 +18,7 @@ namespace WinFormsApp1.Domain
 
         public bool EstaAbierto => Salida == null;
 
-        public Registro()
+        private Registro()
         {
             Id = 0;
             Placa = string.Empty;

@@ -6,6 +6,7 @@ namespace WinFormsApp1.Tools
 {
     internal class Configuration
     {
+        private static string ArchiConfi = "confi.txt";
         public static string ArchivoPersonas;
         public static string ArchivoVeiculos;
         public static string ArchivoEspacios;
@@ -35,6 +36,29 @@ namespace WinFormsApp1.Tools
                 default:
                     return new string[] {};
                     break;
+            }
+        }
+
+        public static string ReadConfi()
+        {
+            try
+            {
+                using (StreamReader sr = new StreamReader(ArchiConfi))
+                {
+                    return sr.ReadLine() ?? string.Empty;
+                }
+            }
+            catch (FileNotFoundException)
+            {
+                return string.Empty;
+            }
+        }
+
+        public static void SaveConfi(string formato)
+        {
+            using (StreamWriter sw = new StreamWriter(ArchiConfi))
+            {
+                sw.WriteLine(formato);
             }
         }
         public static void OpenForm<T>(Form parent) where T : Form, new()

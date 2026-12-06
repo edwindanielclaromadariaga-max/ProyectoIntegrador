@@ -136,25 +136,6 @@ namespace WinFormsApp1.Infraestructure
         {
             return cache.Count(e => e.Avaliable);
         }
-        private void CrearEspaciosIniciales()
-        {
-            for (int i = 1; i <= 10; i++)
-            {
-                CrearEspacio("C" + i, Vehiculo.TipoVehiculo.Carro);
-            }
-            for (int i = 1; i <= 10; i++)
-            {
-                CrearEspacio("M" + i, Vehiculo.TipoVehiculo.Moto);
-            }
-                
-            for (int i = 1; i <= 10; i++)
-            {
-                CrearEspacio("B" + i, Vehiculo.TipoVehiculo.Cicla);
-            }
-
-
-            Commit();
-        }
 
         private void CrearEspacio(string id, Vehiculo.TipoVehiculo tipo)
         {

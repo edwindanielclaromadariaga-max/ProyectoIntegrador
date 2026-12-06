@@ -9,15 +9,15 @@ namespace WinFormsApp1.Domain
     internal class Espacio : IEntity<string>, IFactorycs<Espacio>, ISerialize<Espacio>
     {
         public string Id { get; set; }
-        public Vehiculo.TipoVehiculo Tipo {  get; set; }
+        public Vehiculo.TipoVehiculo Tipo { get; set; }
         public bool Avaliable { get; set; }
-        public string PlacaActual {  get; set; }
-        public string Seccion {  get; set; }
+        public string PlacaActual { get; set; }
+        public string Seccion { get; set; }
         public double X { get; set; }
         public double Y { get; set; }
         public double Ancho { get; set; }
         public double Alto { get; set; }
-        public Espacio() 
+        public Espacio()
         {
             Id = string.Empty;
             Tipo = Vehiculo.TipoVehiculo.NoDefined;
@@ -27,7 +27,17 @@ namespace WinFormsApp1.Domain
 
 
         }
-
+        private Espacio(double x, double y, double slotW, double slotH) 
+        {
+            X = x;
+            Y = y;
+            Ancho = slotW;
+            Alto = slotH;
+        }
+        public static Espacio Create(double X, double Y, double Ancho, double Alto)
+        {
+            return new Espacio(X, Y,Ancho,Alto);
+        }
 
         public static Espacio Create()
         {

@@ -11,7 +11,7 @@ namespace WinFormsApp1.Domain
         public int Alto { get; set; }
         public int Ancho { get; set; }
         //public bool Teacher {  get; set; }
-        public Seccion()
+        private Seccion()
         {
             Id = string.Empty;
             Alto = 0;

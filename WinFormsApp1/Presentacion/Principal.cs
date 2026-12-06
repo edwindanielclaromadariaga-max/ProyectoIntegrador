@@ -13,15 +13,8 @@ namespace WinFormsApp1
         private UcRegistroIngreso ucRegistroIngreso;
         private RepositorioRegistro repositoryRegistro;
         private RepositoryEspacio repositoryEspacio;
-        internal Principal()
-        {
-            repositoryRegistro = RepositorioRegistro.GetInstance(Configuration.ArchivoRegistros);
-            repositoryEspacio = RepositoryEspacio.GetInstancia(Configuration.ArchivoEspacios);
-            InitializeComponent();
-            PrincipalStatic = this;
-            Elazacion(ucReportes1);
-            ActualizarCantidad();
-        }
+        
+        
         internal Principal(Usuario usuario)
         {
             usuarioActual = usuario;

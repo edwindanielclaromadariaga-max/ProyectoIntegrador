@@ -14,13 +14,17 @@ namespace WinFormsApp1
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-
-            using (FrmTipoArchivo frmFormato = new FrmTipoArchivo())
+            string tipoArchivo = Configuration.ReadConfi();
+            if (string.IsNullOrEmpty(tipoArchivo))
             {
-                if (frmFormato.ShowDialog() != DialogResult.OK)
-                    return;
-
-                Configuration.AdapterArchiver(Configuration.TipoArchivo(frmFormato.tipoArchivo));
+                using (FrmTipoArchivo frmFormato = new FrmTipoArchivo())
+                {
+                    if (frmFormato.ShowDialog() != DialogResult.OK)
+                        return;
+                    tipoArchivo = frmFormato.tipoArchivo;
+                     Configuration.AdapterArchiver(Configuration.TipoArchivo(frmFormato.tipoArchivo));
+                    Configuration.SaveConfi(tipoArchivo);
+                }
             }
 
 

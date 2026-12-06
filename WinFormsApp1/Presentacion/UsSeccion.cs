@@ -173,7 +173,7 @@ namespace WinFormsApp1.Presentacion
                                 n++;
                             }
                             repositoryEspacio.Commit();
-                            Seccion nueva = new Seccion();
+                            Seccion nueva = Seccion.Create();
                            // bool checke = checkBox1.Checked? true: false;
                             nueva.Id = idseccion;
                             nueva.Alto = alto;

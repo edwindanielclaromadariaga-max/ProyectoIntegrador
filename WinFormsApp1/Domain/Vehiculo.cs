@@ -15,7 +15,7 @@ namespace WinFormsApp1.Domain
 
         public enum TipoVehiculo
         {
-            Carro, Moto, Cicla, NoDefined
+            Carro, Moto, NoDefined
         }
 
         public Vehiculo(){

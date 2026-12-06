@@ -72,9 +72,18 @@ namespace WinFormsApp1.Presentacion
         }
         private static int SiguienteNumero(IEnumerable<string> ids, string prefijo)
         {
-            return ids.Where(x => x.StartsWith(prefijo) && int.TryParse(x.Substring(prefijo.Length), out _))
-                      .Select(x => int.Parse(x.Substring(prefijo.Length)))
-                      .DefaultIfEmpty(0).Max() + 1;
+            int max = 0;
+
+            foreach (string id in ids)
+            {
+                if (id.StartsWith(prefijo) && int.TryParse(id.Substring(prefijo.Length), out int numero))
+                {
+                    if (numero > max)
+                        max = numero;
+                }
+            }
+
+            return max + 1;
         }
         private static void CreatEspaciosDinamic(Control panel, string idSeccion)
         {
@@ -170,7 +179,7 @@ namespace WinFormsApp1.Presentacion
                                 n++;
                             }
                             repositoryEspacio.Commit();
-                            Seccion nueva = new Seccion();
+                            Seccion nueva = Seccion.Create();
                             // bool checke = checkBox1.Checked? true: false;
                             nueva.Id = idseccion;
                             nueva.Alto = alto;

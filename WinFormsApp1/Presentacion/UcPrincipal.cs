@@ -62,7 +62,6 @@ namespace WinFormsApp1.Presentacion
 
         private void toolRegistrePersonas_Click(object sender, EventArgs e)
         {
-            Principal principal = new Principal();
             CargarControl(new UcRegistroIngreso(), paneRecesivo);
     
         }

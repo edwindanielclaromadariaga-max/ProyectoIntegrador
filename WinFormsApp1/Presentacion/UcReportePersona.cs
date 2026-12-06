@@ -40,10 +40,6 @@ namespace WinFormsApp1.Presentacion
             dt.Columns.Add("Cedula", typeof(long));
             dt.Columns.Add("Nombre", typeof(string));
             dt.Columns.Add("Cargo", typeof(string));
-            dt.PrimaryKey = new[]
-            {
-                dt.Columns["Cedula"]!
-            };
 
             bindingSource.DataSource = dt;
 
@@ -59,13 +55,6 @@ namespace WinFormsApp1.Presentacion
         }
         public void CargarGrid()
         {
-            //dt.Clear();
-            //foreach (Persona p in repositoryPersona.GetAll())
-            //{
-            //    dt.Rows.Add(p.Id, p.Name, p.cargo.ToString());
-            //}
-            //dt.AcceptChanges();
-
             _arbolPersonas.Clear();
             foreach (Persona item in repositoryPersona.GetAll())
             {
@@ -161,15 +150,20 @@ namespace WinFormsApp1.Presentacion
                 MessageBox.Show("Escribe un documento válido");
                 return;
             }
-
-            int pos = bindingSource.Find("Cedula", cedula);
-            if (pos < 0)
+            Persona pBuscada = Persona.Create(cedula);
+            if (!_arbolPersonas.Search(pBuscada))
             {
                 MessageBox.Show("No se encontró una persona con ese documento");
                 return;
             }
+                
+            int pos = bindingSource.Find("Cedula", cedula);
+            if (pos >= 0)
+            {
+                
+                bindingSource.Position = pos;
+            }
 
-            bindingSource.Position = pos;
         }
     }
 }

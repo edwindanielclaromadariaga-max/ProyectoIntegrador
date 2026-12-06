@@ -17,14 +17,24 @@ namespace WinFormsApp1.Domain
             Estudiante, Profesor, Administrativo, Visitante, noDefined
         }
 
-        public Persona()
+        private Persona()
         {
             Id = 0;
             Name = string.Empty;
             cargo = Cargo.noDefined;
             VehiculoP = new Lista<Vehiculo>();
         }
-
+        private Persona(long id)
+        {
+            Id = id;
+            Name = string.Empty;
+            cargo = Cargo.noDefined;
+            VehiculoP = new Lista<Vehiculo>();
+        }
+        public static Persona Create(long id)
+        {
+            return new Persona(id);
+        }
         public static Persona Create()
         {
             return new Persona();
