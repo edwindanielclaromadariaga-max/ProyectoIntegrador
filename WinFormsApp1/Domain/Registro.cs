@@ -16,7 +16,7 @@ namespace WinFormsApp1.Domain
         public DateTime? Salida { get; set; }  
         public decimal Valor { get; set; }
 
-        public bool EstaAbierto => Salida == null;
+        public bool YaSalio => Salida == null;
 
         private Registro()
         {
@@ -26,7 +26,6 @@ namespace WinFormsApp1.Domain
             IdEspacio = string.Empty;
             Entrada = DateTime.Now;
             Salida = null;
-            Valor = 0m;
         }
 
         public static Registro Create()

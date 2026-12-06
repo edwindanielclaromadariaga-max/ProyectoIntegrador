@@ -78,7 +78,7 @@ namespace WinFormsApp1.Presentacion
 
             string placaslec = _veiculoSeleccionado.Id;
 
-            if (_repoRegistro.GetAll().Any(r => r.Placa == placaslec && r.EstaAbierto))
+            if (_repoRegistro.GetAll().Any(r => r.Placa == placaslec && r.YaSalio))
             {
                 MessageBox.Show("Ese vehiculo ya está dentro del parqueadero");
                 return;

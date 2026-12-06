@@ -78,7 +78,7 @@ namespace WinFormsApp1
 
             foreach (Registro r in repositoryRegistro.GetAll())
             {
-                if (!r.EstaAbierto)
+                if (!r.YaSalio)
                 {
                     continue;
                 }

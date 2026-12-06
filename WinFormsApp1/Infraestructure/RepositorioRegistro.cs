@@ -37,7 +37,7 @@ namespace WinFormsApp1.Infraestructure
 
         public int Contar()
         {
-            return cache.Count(r => r.EstaAbierto);
+            return cache.Count(r => r.YaSalio);
         }
 
 

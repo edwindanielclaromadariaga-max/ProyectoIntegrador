@@ -9,7 +9,7 @@ namespace WinFormsApp1
     public partial class Principal : Form
     {
         private readonly Usuario usuarioActual;
-        private static Principal PrincipalStatic { get; set; }
+        private static Principal PrincipalStatic { get; set;}
         private UcRegistroIngreso ucRegistroIngreso;
         private RepositorioRegistro repositoryRegistro;
         private RepositoryEspacio repositoryEspacio;

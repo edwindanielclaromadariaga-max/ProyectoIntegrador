@@ -91,7 +91,7 @@ namespace WinFormsApp1.Presentacion
             Lista<Vehiculo> veoculos = repositoryVeiculo.GetByPersona(persona.Id);
             HashSet<string> listPlacas = veoculos.Select(v => v.Id).ToHashSet();
 
-            bool Veicullodentro = repositoryRegistro.GetAll().Any(r => r.EstaAbierto && (r.IdPersona == persona.Id || listPlacas.Contains(r.Placa)));
+            bool Veicullodentro = repositoryRegistro.GetAll().Any(r => r.YaSalio && (r.IdPersona == persona.Id || listPlacas.Contains(r.Placa)));
             if (Veicullodentro)
             {
                 MessageBox.Show("este persona tiene un eiculo adentro");
