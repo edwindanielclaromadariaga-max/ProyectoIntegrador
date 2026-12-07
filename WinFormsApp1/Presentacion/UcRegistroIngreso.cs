@@ -94,7 +94,7 @@ namespace WinFormsApp1.Presentacion
                 repositoryPersona.Add(persona);
             }
 
-
+            
             //Registro registro = Registro.Create();
             //repositoryRegistro.Add(registro);
 

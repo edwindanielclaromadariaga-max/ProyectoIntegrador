@@ -51,10 +51,6 @@ namespace WinFormsApp1
             dt.Columns.Add("Placa", typeof(string));
             dt.Columns.Add("Tipo", typeof(string));
             dt.Columns.Add("Espacio", typeof(string));
-            dt.PrimaryKey = new[]
-            {
-                dt.Columns["Id"]!
-            };
 
             bindingSource.DataSource = dt;
 
@@ -89,7 +85,7 @@ namespace WinFormsApp1
                     r.Entrada.ToString("dd/MM/yyyy"),
                     r.Entrada.ToString("HH:mm"),
                     r.Placa,
-                    v != null ? v.tipo.ToString() : "",
+                    v != null ? v.Tipo.ToString() : "",
                     r.IdEspacio);
             }
             dt.AcceptChanges();

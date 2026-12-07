@@ -84,13 +84,13 @@ namespace WinFormsApp1.Presentacion
                 return;
             }
 
-            if (!_repoEspacio.HayDisponible(_veiculoSeleccionado.tipo))
+            if (!_repoEspacio.HayDisponible(_veiculoSeleccionado.Tipo))
             {
-                MessageBox.Show("No hay espacios disponibles para " + _veiculoSeleccionado.tipo);
+                MessageBox.Show("No hay espacios disponibles para " + _veiculoSeleccionado.Tipo);
                 return;
             }
 
-            string idEspacio = _repoEspacio.AsignarEspacio(_veiculoSeleccionado.tipo, placaslec);
+            string idEspacio = _repoEspacio.AsignarEspacio(_veiculoSeleccionado.Tipo, placaslec);
 
             long nuevoId = 1;
             foreach (Registro r in _repoRegistro.GetAll())

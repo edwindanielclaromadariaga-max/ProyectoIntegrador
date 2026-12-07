@@ -34,7 +34,7 @@ namespace WinFormsApp1.Presentacion
             {
                 dataGridView1.Rows.Add(
                     v.Id,
-                    v.tipo,
+                    v.Tipo,
                     v.IdPersoma
                     );
             }

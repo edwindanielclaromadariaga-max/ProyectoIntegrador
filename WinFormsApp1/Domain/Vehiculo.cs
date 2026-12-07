@@ -8,7 +8,7 @@ namespace WinFormsApp1.Domain
     internal class Vehiculo : IEntity<string>, ISerialize<Vehiculo>, IFactorycs<Vehiculo>
     {
         public string Id { get; set; }
-        public TipoVehiculo tipo { get; set; }
+        public TipoVehiculo Tipo { get; set; }
         public long IdPersoma { get; set; }
 
 
@@ -20,7 +20,7 @@ namespace WinFormsApp1.Domain
 
         public Vehiculo(){
             Id = string.Empty;
-            tipo = TipoVehiculo.NoDefined;
+            Tipo = TipoVehiculo.NoDefined;
             IdPersoma = 0;
         }
         public static Vehiculo Create()
@@ -39,19 +39,19 @@ namespace WinFormsApp1.Domain
             return new Vehiculo
             {
                 Id = datos[0],
-                tipo = Enum.Parse<TipoVehiculo>(datos[1]),
+                Tipo = Enum.Parse<TipoVehiculo>(datos[1]),
                 IdPersoma = long.Parse(datos[2])
             };
         }
 
         public static string Serialize(Vehiculo obj)
         {
-            return $"{obj.Id},{obj.tipo},{obj.IdPersoma}";
+            return $"{obj.Id},{obj.Tipo},{obj.IdPersoma}";
         }
 
         public override string ToString()
         {
-            return $"{Id},{tipo}";
+            return $"{Id},{Tipo}";
         }
     }
 }

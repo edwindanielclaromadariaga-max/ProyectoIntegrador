@@ -55,7 +55,7 @@ namespace WinFormsApp1.Presentacion
 
             Vehiculo v = Vehiculo.Create();
             v.Id = placa;
-            v.tipo = tipo;
+            v.Tipo = tipo;
             v.IdPersoma = _persona.Id;
 
             _repoVeiculo.Add(v);

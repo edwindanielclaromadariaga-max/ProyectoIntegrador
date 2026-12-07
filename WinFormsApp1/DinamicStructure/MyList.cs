@@ -20,20 +20,6 @@ namespace WinFormsApp1.DinamicStructure
             }
         }
 
-        //public class Paginator<T> where T : class
-        //{
-        //    public T Data { get; set; }
-        //    public int Page { get; set; }
-        //    public int TotalPage { get; set; }
-
-        //    public Paginator(T data, int page, int totalPage)
-        //    {
-        //        Data = data;
-        //        Page = page;
-        //        TotalPage = totalPage;
-        //    }
-        //}
-
         public class Lista<T> : IListOperation<T>, IEnumerable<T> where T : class
         {
             private Node<T>? _head;
@@ -58,50 +44,6 @@ namespace WinFormsApp1.DinamicStructure
             {
                 AddRange(items);
             }
-
-            //public Paginator<T>? moveToHead()
-            //{
-            //    if (_head != null)
-            //    {
-            //        _current = _head;
-            //        _index = 0;
-            //        return new Paginator<T>(_current.Data, _index + 1, Count);
-            //    }
-            //    return null;
-            //}
-
-            //public Paginator<T>? moveToLast()
-            //{
-            //    if (_last != null)
-            //    {
-            //        _current = _last;
-            //        _index = Count - 1;
-            //        return new Paginator<T>(_current.Data, _index + 1, Count);
-            //    }
-            //    return null;
-            //}
-
-            //public Paginator<T>? moveToRigth()
-            //{
-            //    if (_current != null && _current.Next != null)
-            //    {
-            //        _index++;
-            //        _current = _current.Next;
-            //        return new Paginator<T>(_current.Data, _index + 1, Count);
-            //    }
-            //    return null;
-            //}
-
-            //public Paginator<T>? moveToLeft()
-            //{
-            //    if (_current != null && _current.Back != null)
-            //    {
-            //        _index--;
-            //        _current = _current.Back;
-            //        return new Paginator<T>(_current.Data, _index + 1, Count);
-            //    }
-            //    return null;
-            //}
 
             public void Add(T data)
             {

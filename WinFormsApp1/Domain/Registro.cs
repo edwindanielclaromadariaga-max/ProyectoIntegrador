@@ -70,17 +70,17 @@ namespace WinFormsApp1.Domain
             return registro;
         }
 
-        public static string Serialize(Registro obj)
-        {
-            string salida = obj.Salida.HasValue ? obj.Salida.Value.ToString("o") : string.Empty;
-            return string.Join(",",
-                obj.Id,
-                obj.Placa,
-                obj.IdPersona,
-                obj.IdEspacio,
-                obj.Entrada.ToString("o"),
-                salida,
-                obj.Valor.ToString(CultureInfo.InvariantCulture));
+            public static string Serialize(Registro obj)
+            {
+                string salida = obj.Salida.HasValue ? obj.Salida.Value.ToString("o") : string.Empty;
+                return string.Join(",",
+                    obj.Id,
+                    obj.Placa,
+                    obj.IdPersona,
+                    obj.IdEspacio,
+                    obj.Entrada.ToString("o"),
+                    salida,
+                    obj.Valor.ToString(CultureInfo.InvariantCulture));
+            }
         }
-    }
 }

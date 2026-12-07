@@ -61,7 +61,7 @@ namespace WinFormsApp1.Presentacion
                 {
                     if (v.Id == r.Placa)
                     {
-                        tipo = v.tipo.ToString();
+                        tipo = v.Tipo.ToString();
                         break;
                     }
                 }
@@ -123,7 +123,7 @@ namespace WinFormsApp1.Presentacion
             dt.Columns.Add("Propietario", typeof(long));
 
             foreach (Vehiculo v in repositoryVeiculo.GetAll())
-                dt.Rows.Add(v.Id, v.tipo.ToString(), v.IdPersoma);
+                dt.Rows.Add(v.Id, v.Tipo.ToString(), v.IdPersoma);
 
             bindingSource1.Filter = null;
             bindingSource1.DataSource = dt;
