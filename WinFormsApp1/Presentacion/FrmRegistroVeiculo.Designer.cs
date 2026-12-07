@@ -63,7 +63,7 @@
             comboBox2.Cursor = Cursors.Hand;
             comboBox2.Font = new Font("Segoe UI", 12F);
             comboBox2.FormattingEnabled = true;
-            comboBox2.Items.AddRange(new object[] { "Carro", "Moto", "Cicla", "Sin vehiculo", "Otro" });
+            comboBox2.Items.AddRange(new object[] { "Carro", "Moto", "Otro" });
             comboBox2.Location = new Point(73, 100);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(245, 29);

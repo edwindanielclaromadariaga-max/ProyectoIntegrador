@@ -416,7 +416,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             IsMdiContainer = true;
             Name = "Principal";
-            Text = "Parkeflow";
+            Text = "ParkFlow";
             TransparencyKey = Color.White;
             Load += Principal_Load;
             splitContainer1.Panel1.ResumeLayout(false);

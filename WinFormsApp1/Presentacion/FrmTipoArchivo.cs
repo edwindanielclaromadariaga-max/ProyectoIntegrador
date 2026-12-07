@@ -10,7 +10,7 @@ namespace WinFormsApp1.Presentacion
 {
     public partial class FrmTipoArchivo : Form
     {
-        public string tipoArchivo { get; private set; } = "txt";
+        public string tipoArchivo { get; private set; }
         public FrmTipoArchivo()
         {
             InitializeComponent();

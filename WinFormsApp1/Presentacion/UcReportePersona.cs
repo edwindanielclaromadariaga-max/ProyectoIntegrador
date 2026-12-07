@@ -26,6 +26,7 @@ namespace WinFormsApp1.Presentacion
         public UcReportes()
         {
             InitializeComponent();
+
             repositoryPersona = RepositoryPersona.GetInstancia(Configuration.ArchivoPersonas);
             repositoryVeiculo = RepositoryVeiculo.GetInstancia(Configuration.ArchivoVeiculos);
             repositoryEspacio = RepositoryEspacio.GetInstancia(Configuration.ArchivoEspacios);
@@ -33,7 +34,6 @@ namespace WinFormsApp1.Presentacion
             _arbolPersonas = new ArbolBinarioBusqueda<Persona>((a, b) => a.Id.CompareTo(b.Id));
             ConfigurationTable();
             CargarGrid();
-
         }
         private void ConfigurationTable()
         {
@@ -88,8 +88,8 @@ namespace WinFormsApp1.Presentacion
             {
                 return;
             }
-            Lista<Vehiculo> veoculos = repositoryVeiculo.GetByPersona(persona.Id);
-            HashSet<string> listPlacas = veoculos.Select(v => v.Id).ToHashSet();
+            Lista<Vehiculo> vehiculos = repositoryVeiculo.GetByPersona(persona.Id);
+            HashSet<string> listPlacas = vehiculos.Select(v => v.Id).ToHashSet();
 
             bool Veicullodentro = repositoryRegistro.GetAll().Any(r => r.YaSalio && (r.IdPersona == persona.Id || listPlacas.Contains(r.Placa)));
             if (Veicullodentro)
@@ -99,9 +99,9 @@ namespace WinFormsApp1.Presentacion
             }
             string msj = $"borrar a {persona.Name} con Documento {persona.Id}??";
 
-            if (veoculos.Count > 0)
+            if (vehiculos.Count > 0)
             {
-                msj += $"\nTambien se borran sus {veoculos.Count} veiculos(s): {string.Join(',', listPlacas)}";
+                msj += $"\nTambien se borran sus {vehiculos.Count} vehiculo(s): {string.Join(',', listPlacas)}";
             }
             msj += $"\nOprima elboton de guardar para salvar los cambios";
 
@@ -110,7 +110,7 @@ namespace WinFormsApp1.Presentacion
                 return;
             }
 
-            foreach (Vehiculo item in veoculos)
+            foreach (Vehiculo item in vehiculos)
             {
                 repositoryVeiculo.Delete(item.Id);
             }
@@ -156,14 +156,12 @@ namespace WinFormsApp1.Presentacion
                 MessageBox.Show("No se encontró una persona con ese documento");
                 return;
             }
-                
+
             int pos = bindingSource.Find("Cedula", cedula);
             if (pos >= 0)
             {
-                
                 bindingSource.Position = pos;
             }
-
         }
     }
 }

@@ -18,7 +18,7 @@ namespace WinFormsApp1.Presentacion
             _persona = persona;
             _repoVeiculo = RepositoryVeiculo.GetInstancia(Configuration.ArchivoVeiculos);
             comboBox2.Items.Clear();
-            comboBox2.Items.AddRange(new object[] { "Carro", "Moto", "Cicla" });
+            comboBox2.Items.AddRange(new object[] { "Carro", "Moto","Otro" });
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
 
 

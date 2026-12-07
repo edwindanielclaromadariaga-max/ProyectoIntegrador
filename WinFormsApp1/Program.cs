@@ -19,14 +19,14 @@ namespace WinFormsApp1
             {
                 using (FrmTipoArchivo frmFormato = new FrmTipoArchivo())
                 {
-                    if (frmFormato.ShowDialog() != DialogResult.OK)
+                    if (frmFormato.ShowDialog() == DialogResult.Cancel)
                         return;
                     tipoArchivo = frmFormato.tipoArchivo;
-                     Configuration.AdapterArchiver(Configuration.TipoArchivo(frmFormato.tipoArchivo));
                     Configuration.SaveConfi(tipoArchivo);
                 }
             }
 
+            Configuration.AdapterArchiver(Configuration.TipoArchivo(tipoArchivo));
 
 
             using var login = new FrmInicioSeccion();
