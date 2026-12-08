@@ -47,7 +47,6 @@
             toolVeiulos = new ToolStripButton();
             toolStripSeparator1 = new ToolStripSeparator();
             toolRegistrePersonas = new ToolStripButton();
-            ucReportes1 = new WinFormsApp1.Presentacion.UcReportes();
             paneRecesivo = new Panel();
             label3 = new Label();
             panel3 = new Panel();
@@ -66,7 +65,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
             splitContainer2.Panel1.SuspendLayout();
-            splitContainer2.Panel2.SuspendLayout();
             splitContainer2.SuspendLayout();
             toolStrip1.SuspendLayout();
             panel3.SuspendLayout();
@@ -115,7 +113,7 @@
             button5.FlatAppearance.BorderSize = 0;
             button5.FlatStyle = FlatStyle.Flat;
             button5.Font = new Font("Segoe UI", 12F);
-            button5.Location = new Point(526, 3);
+            button5.Location = new Point(526, 5);
             button5.Name = "button5";
             button5.Size = new Size(94, 32);
             button5.TabIndex = 39;
@@ -254,7 +252,6 @@
             // 
             // splitContainer2.Panel2
             // 
-            splitContainer2.Panel2.Controls.Add(ucReportes1);
             splitContainer2.Panel2.Paint += splitContainer2_Panel2_Paint;
             splitContainer2.Size = new Size(1740, 887);
             splitContainer2.SplitterDistance = 42;
@@ -294,13 +291,6 @@
             toolRegistrePersonas.Size = new Size(23, 41);
             toolRegistrePersonas.Text = "toolStripButton2";
             toolRegistrePersonas.Click += toolRegistrePersonas_Click;
-            // 
-            // ucReportes1
-            // 
-            ucReportes1.Location = new Point(0, 3);
-            ucReportes1.Name = "ucReportes1";
-            ucReportes1.Size = new Size(1737, 719);
-            ucReportes1.TabIndex = 0;
             // 
             // paneRecesivo
             // 
@@ -426,7 +416,6 @@
             splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             splitContainer2.Panel1.ResumeLayout(false);
-            splitContainer2.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
             splitContainer2.ResumeLayout(false);
             toolStrip1.ResumeLayout(false);

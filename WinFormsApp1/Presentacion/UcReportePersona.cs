@@ -26,7 +26,8 @@ namespace WinFormsApp1.Presentacion
         public UcReportes()
         {
             InitializeComponent();
-
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
             repositoryPersona = RepositoryPersona.GetInstancia(Configuration.ArchivoPersonas);
             repositoryVeiculo = RepositoryVeiculo.GetInstancia(Configuration.ArchivoVeiculos);
             repositoryEspacio = RepositoryEspacio.GetInstancia(Configuration.ArchivoEspacios);

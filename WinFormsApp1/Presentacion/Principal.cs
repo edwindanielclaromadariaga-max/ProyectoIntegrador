@@ -21,6 +21,14 @@ namespace WinFormsApp1
             repositoryRegistro = RepositorioRegistro.GetInstance(Configuration.ArchivoRegistros);
             repositoryEspacio = RepositoryEspacio.GetInstancia(Configuration.ArchivoEspacios);
             InitializeComponent();
+            
+            if (ucReportes1 == null)
+            {
+                ucReportes1 = new UcReportes();
+                ucReportes1.Dock = DockStyle.Fill;
+                splitContainer2.Panel2.Controls.Add(ucReportes1);
+            }
+
             Elazacion(ucReportes1);
             ActualizarCantidad();
             Permisos();
